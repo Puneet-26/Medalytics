@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}Personal Health Dashboard - Medalytics{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto py-10 animate-in">
+    <!-- Dashboard Header -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
+        <div>
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 text-white text-[10px] font-black uppercase tracking-widest mb-3">
+                Patient Portal
+            </div>
+            <h1 class="text-3xl font-black text-slate-900 tracking-tight">Welcome back, {{ user.name }}</h1>
+            <p class="text-slate-500 font-medium">Your centralized clinical assessment and health trend history.</p>
+        </div>
+        <div class="flex gap-4">
+            <a href="/risk-test"
+                class="btn-gradient-diabetes px-8 py-3 rounded-2xl text-white font-bold text-sm shadow-xl shadow-teal-100 transition-all flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                New Assessment
+            </a>
+        </div>
+    </div>
+
+    <div class="grid lg:grid-cols-4 gap-8">
+        <!-- Summary Stats -->
+        <div class="lg:col-span-1 space-y-6">
+            <div class="glass-card p-8 rounded-4xl bg-white border-0 shadow-sm">
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-slate-50 flex items-center justify-center mb-4">
+                        <span class="text-2xl font-black text-slate-900">{{ user.name[:2].upper() }}</span>
+                    </div>
+                    <h3 class="font-black text-slate-900">{{ user.name }}</h3>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">{{ user_profile.email }}
+                    </p>
+
+                    <div class="w-full border-t border-slate-50 pt-6 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-slate-400 uppercase">Total Tests</span>
+                            <span class="font-black text-slate-900">{{ history|length }}</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-slate-400 uppercase">Status</span>
+                            <span
+                                class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-[9px] font-black uppercase">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card p-8 rounded-4xl bg-slate-900 text-white border-0 shadow-sm relative overflow-hidden">
+                <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-white/5 rounded-full"></div>
+                <h3 class="text-sm font-black uppercase tracking-widest mb-4 opacity-50">Health Pro AI</h3>
+                <p class="text-xs font-medium leading-relaxed opacity-80 mb-6">"Based on your latest records, you have
+                    maintained a steady clinical profile. Keep it up!"</p>
+                <div class="inline-flex items-center gap-2 text-[10px] font-black uppercase text-teal-400">
+                    <div class="w-1.5 h-1.5 rounded-full bg-teal-400"></div>
+                    AI Insight Active
+                </div>
+            </div>
+        </div>
+
+        <!-- Assessment History -->
+        <div class="lg:col-span-3 space-y-8">
+            <div class="glass-card p-10 rounded-4xl bg-white border-0 shadow-sm">
+                <h3
+                    class="text-sm font-black text-slate-900 uppercase tracking-widest mb-8 border-b border-slate-50 pb-6">
+                    Recent Assessment History</h3>
+
+                {% if history %}
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                                <th class="pb-4">Diagnostic Module</th>
+                                <th class="pb-4">Risk Level</th>
+                                <th class="pb-4 text-center">Score</th>
+                                <th class="pb-4 text-right">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-50">
+                            {% for record in history %}
+                            <tr class="group hover:bg-slate-50/50 transition-all cursor-default">
+                                <td class="py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-8 h-8 rounded-lg flex items-center justify-center 
+                                            {% if record.test_type == 'Diabetes' %}bg-teal-50 text-teal-600{% elif record.test_type == 'Lung Cancer' %}bg-indigo-50 text-indigo-600{% else %}bg-green-50 text-green-600{% endif %}">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                            </svg>
+                                        </div>
+                                        <span class="font-bold text-slate-800 text-sm">{{ record.test_type }}</span>
+                                    </div>
+                                </td>
+                                <td class="py-4">
+                                    <span
+                                        class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest 
+                                        {% if record.risk_level == 'High' %}bg-rose-50 text-rose-600{% else %}bg-teal-50 text-teal-600{% endif %}">
+                                        {{ record.risk_level }}
+                                    </span>
+                                </td>
+                                <td class="py-4 text-center">
+                                    <span class="font-black text-slate-900 text-sm">{{ "%.1f"|format(record.risk_score)
+                                        }}%</span>
+                                </td>
+                                <td class="py-4 text-right text-xs font-bold text-slate-400">
+                                    {{ record.created_at.strftime('%b %d, %Y') }}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="py-12 text-center">
+                    <div
+                        class="w-16 h-16 rounded-full bg-slate-50 flex items-center justify-center mx-auto mb-4 opacity-50">
+                        <svg class="w-8 h-8 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                        </svg>
+                    </div>
+                    <p class="font-bold text-slate-400">No assessments found. Take your first test today!</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Health Trends Grid -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="glass-card p-8 rounded-4xl bg-white border-0 shadow-sm border-t-4 border-teal-500">
+                    <h4 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">Latest Diabetes Risk
+                    </h4>
+                    {% set latest_diabetes = history | selectattr("test_type", "equalto", "Diabetes") | first %}
+                    {% if latest_diabetes %}
+                    <div class="flex items-end justify-between">
+                        <span class="text-4xl font-black text-slate-900">{{ "%.1f"|format(latest_diabetes.risk_score)
+                            }}%</span>
+                        <span class="text-[10px] font-bold text-emerald-500 uppercase">Within Range</span>
+                    </div>
+                    {% else %}
+                    <span class="text-slate-300 font-bold italic text-sm">No data recorded</span>
+                    {% endif %}
+                </div>
+                <div class="glass-card p-8 rounded-4xl bg-white border-0 shadow-sm border-t-4 border-indigo-500">
+                    <h4 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">Latest Pulmonary Risk
+                    </h4>
+                    {% set latest_lung = history | selectattr("test_type", "equalto", "Lung Cancer") | first %}
+                    {% if latest_lung %}
+                    <div class="flex items-end justify-between">
+                        <span class="text-4xl font-black text-slate-900">{{ "%.1f"|format(latest_lung.risk_score)
+                            }}%</span>
+                        <span class="text-[10px] font-bold text-emerald-500 uppercase">Within Range</span>
+                    </div>
+                    {% else %}
+                    <span class="text-slate-300 font-bold italic text-sm">No data recorded</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Pulmonary AI - Medalytics{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-10 animate-in">
+    <div class="glass-card p-10 rounded-4xl bg-white border-0 shadow-sm relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-2 btn-gradient-lung"></div>
+
+        <div class="flex items-center gap-6 mb-10">
+            <div class="w-16 h-16 rounded-3xl bg-indigo-50 text-indigo-500 flex items-center justify-center">
+                <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M13,10V3L4,14h7v7l9-11H13z" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-2xl font-black text-slate-900">Pulmonary Health Assessment</h1>
+                <p class="text-base text-slate-500 font-medium">Evaluate your lung function and potential risk factors
+                    in seconds.</p>
+            </div>
+        </div>
+
+        {% if error %}
+        <div
+            class="mb-8 p-4 rounded-2xl bg-rose-50 border border-rose-100 flex items-center gap-3 text-rose-600 animate-in">
+            <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+            </svg>
+            <span class="text-sm font-bold">{{ error }}</span>
+        </div>
+        {% endif %}
+
+        <form action="/lung-cancer" method="post" class="space-y-8">
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <h3
+                        class="text-sm font-black text-slate-400 uppercase tracking-widest border-b border-slate-50 pb-2">
+                        Basic Information</h3>
+                    <div class="space-y-2">
+                        <label class="block text-base font-bold text-slate-700">How old are you?</label>
+                        <input type="number" name="age" required
+                            class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-0 focus:ring-2 focus:ring-indigo-500 transition-all font-medium text-base"
+                            placeholder="Ex: 50">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-base font-bold text-slate-700">What is your gender?</label>
+                        <select name="gender"
+                            class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-0 focus:ring-2 focus:ring-indigo-500 transition-all font-medium appearance-none text-base">
+                            <option value="1">Male</option>
+                            <option value="2">Female</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <h3
+                        class="text-sm font-black text-slate-400 uppercase tracking-widest border-b border-slate-50 pb-2">
+                        Lifestyle Exposure</h3>
+                    <div class="space-y-2">
+                        <label class="block text-base font-bold text-slate-700">Do you smoke cigarettes?</label>
+                        <select name="smoking"
+                            class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-0 focus:ring-2 focus:ring-indigo-500 transition-all font-medium appearance-none text-base">
+                            <option value="2">Yes (Active or Former)</option>
+                            <option value="1">No (Never smoked)</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-base font-bold text-slate-700">Any yellowing of fingers?</label>
+                        <select name="yellow_fingers"
+                            class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-0 focus:ring-2 focus:ring-indigo-500 transition-all font-medium appearance-none text-base">
+                            <option value="1">No</option>
+                            <option value="2">Yes (Staining noticed)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6 pt-6">
+                <h3 class="text-sm font-black text-slate-400 uppercase tracking-widest border-b border-slate-50 pb-2">
+                    Symptoms & Lifestyle Indicators</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {% for symp, label, desc in [
+                    ('anxiety', 'Frequent Anxiety', 'Do you often feel anxious?'),
+                    ('peer_pressure', 'Social Pressure', 'Pressure to smoke socially?'),
+                    ('chronic_disease', 'Other Diseases', 'Any long-term health issues?'),
+                    ('fatigue', 'Regular Fatigue', 'Feeling unusually tired?'),
+                    ('allergy', 'Respiratory Allergy', 'Any breathing allergies?'),
+                    ('wheezing', 'Wheezing', 'Whistling sound when breathing?'),
+                    ('alcohol_consuming', 'Alcohol Usage', 'Do you drink regularly?'),
+                    ('coughing', 'Persistent Cough', 'Do you have a chronic cough?'),
+                    ('shortness_of_breath', 'Breathlessness', 'Trouble breathing during activity?'),
+                    ('swallowing_difficulty', 'Swallow Trouble', 'Any pain while swallowing?'),
+                    ('chest_pain', 'Chest Pain', 'Pain in your chest area?')
+                    ] %}
+                    <div class="glass-card p-4 rounded-2xl bg-slate-50/50 border-0 hover:bg-indigo-50 transition-all">
+                        <div class="flex flex-col gap-3">
+                            <div>
+                                <span class="block text-sm font-bold text-slate-700">{{ label }}</span>
+                                <span class="text-xs text-slate-400">{{ desc }}</span>
+                            </div>
+                            <div class="flex bg-white/50 p-1 rounded-xl w-fit">
+                                <label
+                                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg cursor-pointer hover:bg-white transition-all">
+                                    <input type="radio" name="{{ symp }}" value="2" required
+                                        class="w-3.5 h-3.5 text-indigo-600 focus:ring-indigo-500 border-slate-200">
+                                    <span class="text-xs font-black text-slate-400">Yes</span>
+                                </label>
+                                <label
+                                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg cursor-pointer hover:bg-white transition-all">
+                                    <input type="radio" name="{{ symp }}" value="1" required
+                                        class="w-3.5 h-3.5 text-indigo-600 focus:ring-indigo-500 border-slate-200"
+                                        checked>
+                                    <span class="text-xs font-black text-slate-400">No</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="pt-10">
+                <button type="submit"
+                    class="btn-gradient-lung w-full py-5 rounded-2xl text-white font-black text-lg shadow-xl shadow-indigo-100 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-3 text-base sm:text-lg">
+                    Submit Lung Assessment
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                            d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

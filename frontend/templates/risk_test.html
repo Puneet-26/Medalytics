@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block title %}Diabetes Assessment - Medalytics{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-10 animate-in">
+    <div class="glass-card p-10 rounded-4xl bg-white border-0 shadow-sm relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-2 btn-gradient-diabetes"></div>
+
+        <div class="flex items-center gap-6 mb-10">
+            <div class="w-16 h-16 rounded-3xl bg-teal-50 text-teal-500 flex items-center justify-center shadow-inner">
+                <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M19,3H5C3.89,3 3,3.9 3,5V19C3,20.1 3.89,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.9 20.1,3 19,3M19,19H5V5H19V19M11,7H13V9H11V7M11,11H13V13H11V11M11,15H13V17H11V15M7,7H9V9H7V7M7,11H9V13H7V11M7,15H9V17H7V15M15,7H17V9H15V7M15,11H17V13H15V11M15,15H17V17H15V15Z" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-2xl font-black text-slate-900">Metabolic Health Assessment</h1>
+                <p class="text-base text-slate-500 font-medium">Complete this form to receive a detailed AI-driven risk
+                    report.</p>
+            </div>
+        </div>
+
+        {% if error %}
+        <div
+            class="mb-8 p-4 rounded-2xl bg-rose-50 border border-rose-100 flex items-center gap-3 text-rose-600 animate-in">
+            <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+            </svg>
+            <span class="text-sm font-bold">{{ error }}</span>
+        </div>
+        {% endif %}
+
+        <form action="/risk-test" method="post" class="space-y-8">
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Group 1: Basics -->
+                <div class="space-y-6">
+                    <h3
+                        class="text-sm font-black text-slate-400 uppercase tracking-widest border-b border-slate-50 pb-2">
+                        Physical Profile</h3>
+
+                    <div class="space-y-2">
+                        <label class="block text-base font-bold text-slate-700">How old are you?</label>
+                        <input type="number" name="age" required
+                            class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-0 focus:ring-2 focus:ring-teal-500 transition-all font-medium text-base"
+                            placeholder="Ex: 45">
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-base font-bold text-slate-700">What is your gender?</label>
+                        <select name="gender"
+                            class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-0 focus:ring-2 focus:ring-teal-500 transition-all font-medium appearance-none text-base">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="block text-base font-bold text-slate-700">Height (cm)</label>
+                            <input type="number" step="0.1" name="height" required
+                                class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-0 focus:ring-2 focus:ring-teal-500 transition-all font-medium text-base"
+                                placeholder="175">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-base font-bold text-slate-700">Weight (kg)</label>
+                            <input type="number" step="0.1" name="weight" required
+                                class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-0 focus:ring-2 focus:ring-teal-500 transition-all font-medium text-base"
+                                placeholder="70">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 2: Lifestyle -->
+                <div class="space-y-6">
+                    <h3
+                        class="text-sm font-black text-slate-400 uppercase tracking-widest border-b border-slate-50 pb-2">
+                        Lifestyle Habits</h3>
+
+                    <div class="space-y-2">
+                        <label class="block text-base font-bold text-slate-700">How active are you daily?</label>
+                        <select name="physical_activity_level"
+                            class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-0 focus:ring-2 focus:ring-teal-500 transition-all font-medium appearance-none text-base">
+                            <option value="Low">Low (Mostly Sitting)</option>
+                            <option value="Moderate">Moderate (Walking/Light Exercise)</option>
+                            <option value="High">High (Regular Intense Exercise)</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-base font-bold text-slate-700">Sleep (Hours / Night)</label>
+                        <input type="number" step="0.5" name="sleep_duration" required
+                            class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-0 focus:ring-2 focus:ring-teal-500 transition-all font-medium text-base"
+                            placeholder="7.5">
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-base font-bold text-slate-700">Typical Stress Level</label>
+                        <select name="stress_level"
+                            class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-0 focus:ring-2 focus:ring-teal-500 transition-all font-medium appearance-none text-base">
+                            <option value="Low">Low Stress</option>
+                            <option value="Moderate">Moderate Stress</option>
+                            <option value="High">High Stress</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6 pt-6">
+                <h3 class="text-sm font-black text-slate-400 uppercase tracking-widest border-b border-slate-50 pb-2">
+                    Symptoms & Family History</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="glass-card p-6 rounded-3xl bg-slate-50/50 border-0 hover:bg-teal-50 transition-all">
+                        <label class="flex items-center justify-between cursor-pointer">
+                            <div class="pr-4">
+                                <span class="block text-base font-bold text-slate-700 mb-1">Frequent Urination</span>
+                                <span class="text-xs font-medium text-slate-400">Do you urinate more than usual?</span>
+                            </div>
+                            <input type="checkbox" name="polyuria" value="Yes"
+                                class="w-6 h-6 rounded-lg border-teal-200 text-teal-600 focus:ring-teal-500">
+                        </label>
+                    </div>
+                    <div class="glass-card p-6 rounded-3xl bg-slate-50/50 border-0 hover:bg-teal-50 transition-all">
+                        <label class="flex items-center justify-between cursor-pointer">
+                            <div class="pr-4">
+                                <span class="block text-base font-bold text-slate-700 mb-1">Excessive Thirst</span>
+                                <span class="text-xs font-medium text-slate-400">Do you feel thirsty very often?</span>
+                            </div>
+                            <input type="checkbox" name="polydipsia" value="Yes"
+                                class="w-6 h-6 rounded-lg border-teal-200 text-teal-600 focus:ring-teal-500">
+                        </label>
+                    </div>
+                    <div class="glass-card p-6 rounded-3xl bg-slate-50/50 border-0 hover:bg-teal-50 transition-all">
+                        <label class="flex items-center justify-between cursor-pointer">
+                            <div class="pr-4">
+                                <span class="block text-base font-bold text-slate-700 mb-1">Weight Changes</span>
+                                <span class="text-xs font-medium text-slate-400">Any sudden, unexplained weight
+                                    loss?</span>
+                            </div>
+                            <input type="checkbox" name="sudden_weight_loss" value="Yes"
+                                class="w-6 h-6 rounded-lg border-teal-200 text-teal-600 focus:ring-teal-500">
+                        </label>
+                    </div>
+                    <div class="glass-card p-6 rounded-3xl bg-slate-50/50 border-0 hover:bg-teal-50 transition-all">
+                        <label class="flex items-center justify-between cursor-pointer">
+                            <div class="pr-4">
+                                <span class="block text-base font-bold text-slate-700 mb-1">Increased Hunger</span>
+                                <span class="text-xs font-medium text-slate-400">Do you feel hungry even after
+                                    eating?</span>
+                            </div>
+                            <input type="checkbox" name="polyphagia" value="Yes"
+                                class="w-6 h-6 rounded-lg border-teal-200 text-teal-600 focus:ring-teal-500">
+                        </label>
+                    </div>
+                    <div class="glass-card p-6 rounded-3xl bg-slate-50/50 border-0 hover:bg-teal-50 transition-all">
+                        <label class="flex items-center justify-between cursor-pointer">
+                            <div class="pr-4">
+                                <span class="block text-base font-bold text-slate-700 mb-1">Vision Issues</span>
+                                <span class="text-xs font-medium text-slate-400">Do you experience blurred
+                                    vision?</span>
+                            </div>
+                            <input type="checkbox" name="visual_blurring" value="Yes"
+                                class="w-6 h-6 rounded-lg border-teal-200 text-teal-600 focus:ring-teal-500">
+                        </label>
+                    </div>
+                    <div class="glass-card p-6 rounded-3xl bg-slate-50/50 border-0 hover:bg-teal-50 transition-all">
+                        <label class="flex items-center justify-between cursor-pointer">
+                            <div class="pr-4">
+                                <span class="block text-base font-bold text-slate-700 mb-1">Family History</span>
+                                <span class="text-xs font-medium text-slate-400">Does anyone in your family have
+                                    Diabetes?</span>
+                            </div>
+                            <input type="checkbox" name="family_history" value="Yes"
+                                class="w-6 h-6 rounded-lg border-teal-200 text-teal-600 focus:ring-teal-500">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <input type="hidden" name="diet_quality" value="Moderate">
+
+            <div class="pt-10">
+                <button type="submit"
+                    class="btn-gradient-diabetes w-full py-5 rounded-2xl text-white font-black text-lg shadow-xl shadow-teal-100 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-3">
+                    Analyze My Results
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                            d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

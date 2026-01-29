@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}Medalytics - Intelligent Preventive Diagnostics{% endblock %}
+
+{% block content %}
+<div class="animate-in max-w-6xl mx-auto py-12 px-6 lg:px-0">
+    <!-- Brand Hero Section -->
+    <div
+        class="relative overflow-hidden rounded-[3rem] bg-gradient-to-br from-white to-blue-50/50 p-12 lg:p-24 border border-blue-100 shadow-2xl shadow-blue-500/5 mb-24 min-h-[600px] flex items-center">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-blue-400/10 rounded-full blur-[80px]"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-emerald-400/10 rounded-full blur-[80px]"></div>
+
+        <div class="relative z-10 max-w-3xl">
+            <div
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 text-blue-600 text-[11px] font-black uppercase tracking-widest mb-10 border border-blue-100/50">
+                <span class="flex h-2 w-2 rounded-full bg-blue-500 animate-pulse"></span>
+                Medalytics Precision AI
+            </div>
+
+            <h1 class="text-5xl lg:text-7xl font-black text-slate-900 tracking-tight leading-[1.1] mb-8">
+                Your Health, <br> <span
+                    class="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Decoded by
+                    AI.</span>
+            </h1>
+
+            <p class="text-lg lg:text-xl text-slate-500 font-medium leading-relaxed mb-12 max-w-xl">
+                Medalytics provides a high-fidelity window into your clinical future. Using professional-grade ML, we
+                help you identify risks before they become emergencies.
+            </p>
+
+            <div class="flex flex-wrap gap-5">
+                {% if not user %}
+                <a href="/auth/signup"
+                    class="px-10 py-5 rounded-2xl bg-slate-900 text-white font-black text-sm shadow-xl shadow-slate-200 hover:bg-slate-800 hover:-translate-y-1 transition-all active:scale-95">
+                    Create Your Health Profile
+                </a>
+                <a href="/auth/login"
+                    class="px-10 py-5 rounded-2xl bg-white border border-slate-200 text-slate-600 font-bold text-sm hover:bg-slate-50 transition-all">
+                    Sign In to Portal
+                </a>
+                {% else %}
+                <a href="/personal-dashboard"
+                    class="px-10 py-5 rounded-2xl bg-blue-600 text-white font-black text-sm shadow-xl shadow-blue-200 hover:bg-blue-700 hover:-translate-y-1 transition-all">
+                    Access My Health Portal
+                </a>
+                <a href="/diagnostics"
+                    class="px-10 py-5 rounded-2xl bg-white border border-slate-200 text-slate-600 font-bold text-sm hover:bg-slate-50 transition-all">
+                    View Diagnostics Center
+                </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Decorative Illustration -->
+        <div
+            class="hidden lg:block absolute right-16 top-1/2 -translate-y-1/2 w-[30rem] h-[30rem] opacity-40 select-none">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="gradMed" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#10b981;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <circle cx="100" cy="100" r="80" fill="none" stroke="url(#gradMed)" stroke-width="0.5"
+                    stroke-dasharray="2 2" />
+                <path d="M40,100 Q70,40 100,100 T160,100" fill="none" stroke="#3b82f6" stroke-width="1.5"
+                    stroke-linecap="round" />
+            </svg>
+        </div>
+    </div>
+
+    <!-- Impact & Facts Section -->
+    <div class="grid md:grid-cols-2 gap-16 items-center mb-32">
+        <div>
+            <h2 class="text-3xl font-black text-slate-900 mb-8">Why Medalytics Matters.</h2>
+            <div class="space-y-8">
+                <div class="flex gap-6 items-start">
+                    <div
+                        class="w-12 h-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center shrink-0 font-black">
+                        01</div>
+                    <div>
+                        <h4 class="font-black text-slate-900 mb-2">Metabolic Intelligence</h4>
+                        <p class="text-sm font-medium text-slate-500 leading-relaxed">Early detection of Diabetes can
+                            delay or prevent 50% of complications including blindness and nerve damage.</p>
+                    </div>
+                </div>
+                <div class="flex gap-6 items-start">
+                    <div
+                        class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center shrink-0 font-black">
+                        02</div>
+                    <div>
+                        <h4 class="font-black text-slate-900 mb-2">Renal Safeguards</h4>
+                        <p class="text-sm font-medium text-slate-500 leading-relaxed">CKD is often silent until late
+                            stages. Our Renals AI identifies subtle patterns months before traditional symptoms appear.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex gap-6 items-start">
+                    <div
+                        class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center shrink-0 font-black">
+                        03</div>
+                    <div>
+                        <h4 class="font-black text-slate-900 mb-2">Pulmonary Screening</h4>
+                        <p class="text-sm font-medium text-slate-500 leading-relaxed">Lung health is vital. Medalytics
+                            analyzes lifestyle indices to calculate individualized pulmonary risk scores.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6">
+            <div class="glass-card p-8 rounded-4xl bg-white border border-slate-100 shadow-sm">
+                <div class="text-3xl font-black text-blue-600 mb-2">1 in 10</div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Adults has Diabetes</p>
+                <div class="mt-4 h-1 w-10 bg-blue-600/20 rounded-full"></div>
+            </div>
+            <div class="glass-card p-8 rounded-4xl bg-white border border-slate-100 shadow-sm">
+                <div class="text-3xl font-black text-emerald-600 mb-2">50%</div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Lower Cardiac Risk</p>
+                <div class="mt-4 h-1 w-10 bg-emerald-600/20 rounded-full"></div>
+            </div>
+            <div class="glass-card p-8 rounded-4xl bg-white border border-slate-100 shadow-sm">
+                <div class="text-3xl font-black text-indigo-600 mb-2">92%</div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Predictive Accuracy</p>
+                <div class="mt-4 h-1 w-10 bg-indigo-600/20 rounded-full"></div>
+            </div>
+            <div class="glass-card p-8 rounded-4xl bg-white border border-slate-100 shadow-sm">
+                <div class="text-3xl font-black text-rose-600 mb-2">Instant</div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Analysis Results</p>
+                <div class="mt-4 h-1 w-10 bg-rose-600/20 rounded-full"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fact Strip -->
+    <div
+        class="bg-blue-600 rounded-[2.5rem] p-12 text-white flex flex-col md:flex-row items-center gap-10 shadow-2xl shadow-blue-500/20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-white/5 backdrop-blur-3xl"></div>
+        <div class="relative z-10 basis-2/3">
+            <h3 class="text-2xl font-black mb-4 tracking-tight">"Early detection of Chronic Kidney Disease can reduce
+                the risk of cardiovascular events by 50%."</h3>
+            <p class="text-blue-100 font-medium">Medalytics is built on the philosophy that monitoring biological trends
+                is the key to longevity.</p>
+        </div>
+        <div class="relative z-10 basis-1/3 text-right">
+            <a href="/diagnostics"
+                class="px-8 py-4 bg-white text-blue-600 rounded-2xl font-black text-sm hover:scale-105 transition-all inline-block shadow-lg">
+                Enter Analysis Center
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

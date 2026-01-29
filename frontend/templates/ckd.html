@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Renal Health - Medalytics{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-10 animate-in">
+    <div class="glass-card p-10 rounded-4xl bg-white border-0 shadow-sm relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-2 btn-gradient-kidney"></div>
+
+        <div class="flex items-center gap-6 mb-10">
+            <div class="w-16 h-16 rounded-3xl bg-green-50 text-green-500 flex items-center justify-center">
+                <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M19,15.428a2,2,0,0,0-1.022-.547l-2.387-.477a6,6,0,0,0-3.86.517l-.638.319a2,2,0,0,1-.894.223h-1.244a2,2,0,0,1-.894-.223l-.638-.319a6,6,0,0,0-3.86-.517l-2.387.477a2,2,0,0,0-1.022.547l-1.167 1.167a2,2,0,0,0,.566 3.223l1.477.738a2,2,0,0,0,.894.223h13.111a2,2,0,0,0,.894-.223l1.477-.738a2,2,0,0,0,.566-3.223l-1.167-1.167Z" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-2xl font-black text-slate-900">Renal Health Assessment</h1>
+                <p class="text-base text-slate-500 font-medium">Evaluate your kidney health based on clinical history
+                    and lifestyle.</p>
+            </div>
+        </div>
+
+        {% if error %}
+        <div
+            class="mb-8 p-4 rounded-2xl bg-rose-50 border border-rose-100 flex items-center gap-3 text-rose-600 animate-in">
+            <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+            </svg>
+            <span class="text-sm font-bold">{{ error }}</span>
+        </div>
+        {% endif %}
+
+        <form action="/ckd" method="post" class="space-y-8">
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <h3
+                        class="text-sm font-black text-slate-400 uppercase tracking-widest border-b border-slate-50 pb-2">
+                        Clinical Profile</h3>
+                    <div class="space-y-2">
+                        <label class="block text-base font-bold text-slate-700">What is your age?</label>
+                        <input type="number" name="Age" required
+                            class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-0 focus:ring-2 focus:ring-green-500 transition-all font-medium text-base"
+                            placeholder="Ex: 55">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-base font-bold text-slate-700">Body Mass Index (BMI)</label>
+                        <input type="number" step="0.1" name="BMI" required
+                            class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-0 focus:ring-2 focus:ring-green-500 transition-all font-medium text-base"
+                            placeholder="Ex: 24.5">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-base font-bold text-slate-700">Top Blood Pressure (Systolic)</label>
+                        <input type="number" name="SystolicBP" required
+                            class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-0 focus:ring-2 focus:ring-green-500 transition-all font-medium text-base"
+                            placeholder="Ex: 120">
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <h3
+                        class="text-sm font-black text-slate-400 uppercase tracking-widest border-b border-slate-50 pb-2">
+                        Lifestyle Habits</h3>
+                    <div class="space-y-2">
+                        <label class="block text-base font-bold text-slate-700">Weekly Physical Activity (Hours)</label>
+                        <input type="number" step="0.1" name="PhysicalActivity" required
+                            class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-0 focus:ring-2 focus:ring-green-500 transition-all font-medium text-base"
+                            placeholder="Ex: 5.0">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-base font-bold text-slate-700">Alcohol Intake (Units/Week)</label>
+                        <input type="number" step="0.1" name="AlcoholConsumption" required
+                            class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-0 focus:ring-2 focus:ring-green-500 transition-all font-medium text-base"
+                            placeholder="Ex: 2.0">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-base font-bold text-slate-700">Do you smoke cigarettes?</label>
+                        <select name="Smoking"
+                            class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-0 focus:ring-2 focus:ring-green-500 transition-all font-medium appearance-none text-base">
+                            <option value="0">No, I don't smoke</option>
+                            <option value="1">Yes, I smoke</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6 pt-6">
+                <h3 class="text-sm font-black text-slate-400 uppercase tracking-widest border-b border-slate-50 pb-2">
+                    Medical & Family History</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {% for symp, label, desc in [
+                    ('FamilyHistoryKidneyDisease', 'Family CKD', 'Any family kidney disease?'),
+                    ('FamilyHistoryHypertension', 'Family BP', 'High BP in family?'),
+                    ('FamilyHistoryDiabetes', 'Family Diabetes', 'Diabetes in family?'),
+                    ('PreviousAcuteKidneyInjury', 'Prior Injury', 'Any past kidney injuries?'),
+                    ('UrinaryTractInfections', 'Frequent Infections', 'History of frequent UTIs?')
+                    ] %}
+                    <div class="glass-card p-5 rounded-3xl bg-slate-50/50 border-0 hover:bg-green-50 transition-all">
+                        <label class="flex justify-between items-center cursor-pointer">
+                            <div>
+                                <span class="block text-xs font-black text-slate-700 uppercase mb-0.5 tracking-tight">{{
+                                    label }}</span>
+                                <span class="text-xs text-slate-400 leading-tight">{{ desc }}</span>
+                            </div>
+                            <input type="checkbox" name="{{ symp }}" value="1"
+                                class="w-5 h-5 rounded border-green-200 text-green-600 focus:ring-green-500">
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <input type="hidden" name="Gender" value="0">
+                <input type="hidden" name="SocioeconomicStatus" value="1">
+                <input type="hidden" name="EducationLevel" value="2">
+                <input type="hidden" name="DietQuality" value="2">
+            </div>
+
+            <div class="pt-10">
+                <button type="submit"
+                    class="btn-gradient-kidney w-full py-5 rounded-2xl text-white font-black text-lg shadow-xl shadow-green-100 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-3 text-base sm:text-lg">
+                    Submit Renal Report
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                            d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Diagnostic Center - Medalytics{% endblock %}
+
+{% block content %}
+<div class="animate-in max-w-6xl mx-auto py-10">
+    <!-- Header -->
+    <div class="mb-12">
+        <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-black uppercase tracking-widest mb-4">
+            Clinical Lab
+        </div>
+        <h1 class="text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">AI Diagnostic Center</h1>
+        <p class="text-slate-500 font-medium max-w-2xl">Select a specialized diagnostic module to begin your risk
+            assessment. Each test is powered by custom-trained machine learning models.</p>
+    </div>
+
+    <!-- Diagnostic Modules Grid -->
+    <div class="grid md:grid-cols-3 gap-8">
+        <!-- Diabetes Module -->
+        <div class="glass-card p-10 rounded-4xl bg-white border-0 shadow-sm relative overflow-hidden group">
+            <div
+                class="absolute -top-10 -right-10 w-32 h-32 bg-teal-50 rounded-full group-hover:bg-teal-100 transition-all">
+            </div>
+
+            <div class="relative z-10">
+                <div
+                    class="w-14 h-14 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-8 border border-teal-100 shadow-sm group-hover:bg-teal-500 group-hover:text-white transition-all">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-black text-slate-900 mb-3">Metabolic AI</h3>
+                <p class="text-sm font-medium text-slate-500 leading-relaxed mb-8">Comprehensive assessment for Type 2
+                    Diabetes and metabolic stress indicators.</p>
+
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3 text-xs font-bold text-slate-400">
+                        <svg class="w-4 h-4 text-teal-500" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>
+                        15+ Clinical Markers
+                    </div>
+                    <div class="flex items-center gap-3 text-xs font-bold text-slate-400">
+                        <svg class="w-4 h-4 text-teal-500" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>
+                        92% Predictive Accuracy
+                    </div>
+                </div>
+
+                <a href="/risk-test"
+                    class="w-full mt-10 btn-gradient-diabetes py-4 rounded-2xl text-white font-black text-sm shadow-xl shadow-teal-100 flex items-center justify-center gap-3 group-hover:scale-[1.02] transition-all">
+                    Start Screening
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-width="2.5" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Lung Cancer Module -->
+        <div class="glass-card p-10 rounded-4xl bg-white border-0 shadow-sm relative overflow-hidden group">
+            <div
+                class="absolute -top-10 -right-10 w-32 h-32 bg-indigo-50 rounded-full group-hover:bg-indigo-100 transition-all">
+            </div>
+
+            <div class="relative z-10">
+                <div
+                    class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 border border-indigo-100 shadow-sm group-hover:bg-indigo-500 group-hover:text-white transition-all">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-black text-slate-900 mb-3">Pulmonary AI</h3>
+                <p class="text-sm font-medium text-slate-500 leading-relaxed mb-8">Evaluation for pulmonary risks based
+                    on clinical symptoms and lifestyle markers.</p>
+
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3 text-xs font-bold text-slate-400">
+                        <svg class="w-4 h-4 text-indigo-500" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>
+                        Symptom Correlation
+                    </div>
+                    <div class="flex items-center gap-3 text-xs font-bold text-slate-400">
+                        <svg class="w-4 h-4 text-indigo-500" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>
+                        Professional Screening
+                    </div>
+                </div>
+
+                <a href="/lung-cancer"
+                    class="w-full mt-10 btn-gradient-lung py-4 rounded-2xl text-white font-black text-sm shadow-xl shadow-indigo-100 flex items-center justify-center gap-3 group-hover:scale-[1.02] transition-all">
+                    Start Screening
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-width="2.5" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Kidney Disease Module -->
+        <div class="glass-card p-10 rounded-4xl bg-white border-0 shadow-sm relative overflow-hidden group">
+            <div
+                class="absolute -top-10 -right-10 w-32 h-32 bg-green-50 rounded-full group-hover:bg-green-100 transition-all">
+            </div>
+
+            <div class="relative z-10">
+                <div
+                    class="w-14 h-14 rounded-2xl bg-green-50 text-green-600 flex items-center justify-center mb-8 border border-green-100 shadow-sm group-hover:bg-green-500 group-hover:text-white transition-all">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.638.319a2 2 0 01-.894.223h-1.244a2 2 0 01-.894-.223l-.638-.319a6 6 0 00-3.86-.517l-2.387.477a2 2 0 00-1.022.547l-1.167 1.167a2 2 0 00.566 3.223l1.477.738a2 2 0 00.894.223h13.111a2 2 0 00.894-.223l1.477-.738a2 2 0 00.566-3.223l-1.167-1.167z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-black text-slate-900 mb-3">Renal AI</h3>
+                <p class="text-sm font-medium text-slate-500 leading-relaxed mb-8">Early stage detection for chronic
+                    kidney disease and renal biomarkers.</p>
+
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3 text-xs font-bold text-slate-400">
+                        <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>
+                        Biological Profiling
+                    </div>
+                    <div class="flex items-center gap-3 text-xs font-bold text-slate-400">
+                        <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>
+                        Preventive Care
+                    </div>
+                </div>
+
+                <a href="/ckd"
+                    class="w-full mt-10 btn-gradient-kidney py-4 rounded-2xl text-white font-black text-sm shadow-xl shadow-green-100 flex items-center justify-center gap-3 group-hover:scale-[1.02] transition-all">
+                    Start Screening
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-width="2.5" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

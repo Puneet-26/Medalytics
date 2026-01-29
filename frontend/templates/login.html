@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Log in - Medalytics{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto py-16 animate-in">
+    <div class="glass-card p-10 rounded-4xl bg-white border-0 shadow-sm relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1.5 bg-slate-900 opacity-10"></div>
+
+        <div class="text-center mb-10">
+            <h1 class="text-2xl font-black text-slate-900 tracking-tight mb-2">Welcome Back</h1>
+            <p class="text-sm font-medium text-slate-400">Access your private health diagnostic insights.</p>
+        </div>
+
+        {% if error %}
+        <div
+            class="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-100 text-rose-600 text-xs font-bold animate-pulse">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        {% if msg %}
+        <div class="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-600 text-xs font-bold">
+            {{ msg }}
+        </div>
+        {% endif %}
+
+        <form action="/auth/login" method="post" class="space-y-6">
+            <div class="space-y-2">
+                <label class="block text-xs font-black text-slate-400 uppercase tracking-widest pl-1">Email
+                    Address</label>
+                <input type="email" name="email" required placeholder="john@example.com"
+                    class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-0 focus:ring-2 focus:ring-slate-900 transition-all font-medium text-sm">
+            </div>
+
+            <div class="space-y-2">
+                <label class="block text-xs font-black text-slate-400 uppercase tracking-widest pl-1">Password</label>
+                <input type="password" name="password" required placeholder="••••••••"
+                    class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-0 focus:ring-2 focus:ring-slate-900 transition-all font-medium text-sm">
+            </div>
+
+            <button type="submit"
+                class="w-full py-4 rounded-2xl bg-slate-900 text-white font-black text-sm shadow-xl hover:bg-slate-800 transition-all active:scale-[0.98]">
+                Secure Login
+            </button>
+        </form>
+
+        <div class="mt-10 text-center">
+            <p class="text-xs font-medium text-slate-400">
+                New to the platform?
+                <a href="/auth/signup" class="text-slate-900 font-bold hover:underline ml-1">Create account</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

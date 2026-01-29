@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Our Mission - Medalytics{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-12 animate-in">
+    <!-- Mission Header -->
+    <div class="text-center mb-20">
+        <h1 class="text-4xl md:text-5xl font-black text-slate-900 mb-6 leading-tight">
+            Accessible <span class="text-teal-500">Medalytics</span>.
+        </h1>
+        <p class="text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed font-medium">
+            Medalytics was founded on the belief that precision medical screening should be accessible to everyone.
+            We utilize machine learning to provide instant, non-invasive health risk assessments.
+        </p>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="grid md:grid-cols-2 gap-8 mb-20">
+        <div class="glass-card p-10 rounded-4xl bg-white border-0 shadow-sm border-t-4 border-teal-400">
+            <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-500 flex items-center justify-center mb-6">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+            </div>
+            <h3 class="text-xl font-black text-slate-900 mb-4">Privacy First</h3>
+            <p class="text-sm text-slate-500 font-medium leading-relaxed">Your data is processed in-memory and is never
+                stored on our servers. We prioritize clinical privacy and security above all else.</p>
+        </div>
+        <div class="glass-card p-10 rounded-4xl bg-white border-0 shadow-sm border-t-4 border-indigo-400">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-500 flex items-center justify-center mb-6">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                        d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+            </div>
+            <h3 class="text-xl font-black text-slate-900 mb-4">Optimized Models</h3>
+            <p class="text-sm text-slate-500 font-medium leading-relaxed">Our AI modules are optimized for speed and
+                accuracy, providing comprehensive medical reports in under 30 seconds.</p>
+        </div>
+    </div>
+
+    <!-- Call to action -->
+    <div class="text-center">
+        <div class="inline-flex flex-col items-center">
+            <h2 class="text-2xl font-black text-slate-900 mb-8">Ready to assess your profile?</h2>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="/risk-test"
+                    class="btn-gradient-diabetes px-10 py-5 rounded-3xl text-white font-black text-lg shadow-xl shadow-teal-100 transition-all hover:scale-105 active:scale-95">
+                    Diabetes Test
+                </a>
+                <a href="/lung-cancer"
+                    class="btn-gradient-lung px-10 py-5 rounded-3xl text-white font-black text-lg shadow-xl shadow-indigo-100 transition-all hover:scale-105 active:scale-95">
+                    Lung Cancer Test
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
